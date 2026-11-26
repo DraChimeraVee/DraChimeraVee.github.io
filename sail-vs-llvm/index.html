@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sail vs LLVM</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Sail vs LLVM</h1>
+  <span><a href="../">Home</a> &nbsp; <button id="theme" type="button">Theme</button></span>
+</header>
+<p>Each AArch64 instruction, recompiled to x86-64 by ScarletNX's native back end (its code generated from the Arm
+Sail specification) and by LLVM -O2, timed in the same loop. <strong>Lower is better</strong> for every time and every
+density; a ratio below 1 means the native back end is faster.</p>
+<div class="controls">
+  <label>Machine <select id="machine"></select></label>
+  <span id="families"></span>
+</div>
+<div class="card" id="summary"></div>
+<div class="card">
+  <div class="legend"><span><i class="dot" style="background:var(--native)"></i>native (Sail)</span>
+  <span><i class="dot" style="background:var(--llvm)"></i>LLVM -O2</span>
+  <span class="muted">ns per guest instruction, log scale, lower is better; ops sorted by the ratio, native's wins on the left</span></div>
+  <div id="charts"></div>
+</div>
+<div class="controls"><input id="search" type="search" placeholder="Search an op or an instruction (fmla, crc32w, ld1...)">
+<span class="muted" id="count"></span></div>
+<div class="table-wrap"><table>
+<thead><tr>
+  <th data-k="op" tabindex="0">op</th><th data-k="insn" tabindex="0">instruction</th>
+  <th data-k="native_ns" tabindex="0">native ns<small>lower is better</small></th>
+  <th data-k="llvm_ns" tabindex="0">LLVM ns<small>lower is better</small></th>
+  <th data-k="ratio" tabindex="0">ratio<small>native / LLVM, below 1: native faster</small></th>
+  <th data-k="native_density" tabindex="0">native density<small>host insns, lower is better</small></th>
+  <th data-k="llvm_density" tabindex="0">LLVM density<small>host insns, lower is better</small></th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p class="muted">* LLVM's code for the instruction uses AVX-512, which the native back end does not use. Density: the host
+instructions the instruction became, less those a NOP becomes.</p>
+<h2>Method</h2>
+<div class="card" id="method"></div>
+</main>
+<div class="tip" id="tip"></div>
+<script src="../theme.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
